@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-
-<html class="light" lang="es"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>KATZE - Unirse a la Manada</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>KATZE - Unirse a la Manada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -28,7 +27,7 @@
             },
         }
     </script>
-<style>
+    <style>
         .role-radio:checked + div {
             border-color: #ee8c2b;
             background-color: #fff8f1;
@@ -40,174 +39,309 @@
 </head>
 <body class="bg-background-light text-text-main font-display antialiased overflow-x-hidden dark:bg-background-dark dark:text-white">
 <div class="min-h-screen flex flex-col">
-<!-- Header -->
-<!-- Sticky Navbar -->
-<header class="sticky top-0 z-50 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#f4f2f0] dark:border-white/10 px-4 sm:px-10 py-3 transition-colors">
-<div class="mx-auto max-w-7xl flex items-center justify-between">
-<div class="flex items-center gap-3 text-primary">
-<div class="size-8 flex items-center justify-center rounded-full bg-primary/10 text-primary">
-<span class="material-symbols-outlined text-2xl">pets</span>
-</div>
-<h2 class="text-text-main dark:text-white text-xl font-extrabold tracking-tight">KATZE</h2>
-</div>
-<!-- Desktop Nav -->
-<nav class="hidden md:flex items-center gap-8">
-<a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Inicio</a>
-<a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="AdoptarCats.html">adoptar</a>
-<a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="HistoriaExito.html">Historias</a>
-<a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="404.html">Campañas</a>
-</nav>
-<!-- Action Buttons -->
-<div class="hidden md:flex gap-3">
-<a href="form.html" class="flex h-10 items-center justify-center rounded-xl bg-background-light dark:bg-white/10 px-4 text-text-main dark:text-white text-sm font-bold hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
-  <span class="truncate">Login</span>
-</a>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#f4f2f0] dark:border-white/10 px-4 sm:px-10 py-3 transition-colors">
+        <div class="mx-auto max-w-7xl flex items-center justify-between">
+            <div class="flex items-center gap-3 text-primary">
+                <div class="size-8 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <span class="material-symbols-outlined text-2xl">pets</span>
+                </div>
+                <h2 class="text-text-main dark:text-white text-xl font-extrabold tracking-tight">KATZE</h2>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="index.html">Inicio</a>
+                <a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="AdoptarCats.html">Adoptar</a>
+                <a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="HistoriaExito.html">Historias</a>
+                <a class="text-text-main dark:text-white/90 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="404.html">Campañas</a>
+            </nav>
+            <div class="hidden md:flex gap-3">
+                <button onclick="switchTab('login')" class="flex h-10 items-center justify-center rounded-xl bg-background-light dark:bg-white/10 px-4 text-text-main dark:text-white text-sm font-bold hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
+                    <span class="truncate">Login</span>
+                </button>
+                <button onclick="switchTab('register')" class="flex h-10 items-center justify-center rounded-xl bg-primary px-4 text-white text-sm font-bold shadow-md hover:bg-primary-dark transition-colors">
+                    <span class="truncate">Registro</span>
+                </button>
+            </div>
+            <button class="md:hidden p-2 text-text-main dark:text-white">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
 
-<a href="form.html" class="flex h-10 items-center justify-center rounded-xl bg-primary px-4 text-white text-sm font-bold shadow-md hover:bg-primary-dark transition-colors">
-  <span class="truncate">Registro</span>
-</a>
-</div>
-<!-- Mobile Menu Icon -->
-<button class="md:hidden p-2 text-text-main dark:text-white">
-<span class="material-symbols-outlined">menu</span>
-</button>
-</div>
-</header>
-<!-- Main Content -->
-<main class="flex-grow grid grid-cols-1 lg:grid-cols-2 relative">
-<!-- Left Side: Image -->
-<div class="relative hidden lg:block h-full overflow-hidden bg-gray-100">
-<div class="absolute inset-0 bg-black/10 z-10"></div>
-<img alt="Two cats cuddling" class="h-full w-full object-cover object-center" data-alt="A warm and detailed close-up of two cute cats cuddling together, looking peaceful" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAljuVKda0WFovTl7wNL6EUDvVeR2PcHeOyHgZCwGRmjs-39FcKqe14BwsC-HHjFOvTTw7ygltcXFcDspZdaIfC9A0s2jxRULTfpfFh5CPR8jf40G9kU_TsbcsQY_M3TTUjPnXrMOrtpIymU_vmE9cU2tz3tKrtM2__2hm_h7awxvvgi1-SbPfgcKDdJ3gFuPTdL-TK8k9LLwhZQf5LB65jxoSlrn8U82BTwUjPDwzm4HYu6BzIzRN_AEm4he3OH2XuDx8BQbcar1s"/>
+    <!-- Main Content -->
+    <main class="flex-grow grid grid-cols-1 lg:grid-cols-2 relative">
+        <!-- Left Side: Image -->
+        <div class="relative hidden lg:block h-full overflow-hidden bg-gray-100">
+            <div class="absolute inset-0 bg-black/10 z-10"></div>
+            <img alt="Two cats cuddling" class="h-full w-full object-cover object-center" data-alt="A warm and detailed close-up of two cute cats cuddling together, looking peaceful" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAljuVKda0WFovTl7wNL6EUDvVeR2PcHeOyHgZCwGRmjs-39FcKqe14BwsC-HHjFOvTTw7ygltcXFcDspZdaIfC9A0s2jxRULTfpfFh5CPR8jf40G9kU_TsbcsQY_M3TTUjPnXrMOrtpIymU_vmE9cU2tz3tKrtM2__2hm_h7awxvvgi1-SbPfgcKDdJ3gFuPTdL-TK8k9LLwhZQf5LB65jxoSlrn8U82BTwUjPDwzm4HYu6BzIzRN_AEm4he3OH2XuDx8BQbcar1s"/>
 <div class="absolute bottom-10 left-10 z-20 text-white max-w-lg">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 mb-4">
-<span class="material-symbols-outlined text-sm">favorite</span>
-<span class="text-xs font-semibold uppercase tracking-wider">Comunidad Felina</span>
-</div>
-<h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 drop-shadow-md">
-                        Encuentra el compañero perfecto para tu hogar.
-                    </h1>
-<p class="text-lg text-white/90 drop-shadow-sm font-medium">
-                        Únete a miles de amantes de los gatos que están cambiando vidas, una adopción a la vez.
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 mb-4">
+                    <span class="material-symbols-outlined text-sm">favorite</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider">Comunidad Felina</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 drop-shadow-md">
+                    Encuentra el compañero perfecto para tu hogar.
+                </h1>
+                <p class="text-lg text-white/90 drop-shadow-sm font-medium">
+                    Únete a miles de amantes de los gatos que están cambiando vidas, una adopción a la vez.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="flex flex-col justify-center items-center p-6 lg:p-16 xl:p-24 overflow-y-auto bg-white dark:bg-[#1a120b]">
+            <div class="w-full max-w-md flex flex-col gap-6">
+                
+                <div class="flex flex-col gap-2">
+                    <p class="text-text-main dark:text-white tracking-tight text-[32px] font-bold leading-tight">Bienvenido a la manada</p>
+                    <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">
+                        Ingresa a tu cuenta o regístrate para ser parte de nuestra comunidad.
                     </p>
-</div>
-</div>
-<!-- Right Side: Form -->
-<div class="flex flex-col justify-center items-center p-6 lg:p-16 xl:p-24 overflow-y-auto bg-white dark:bg-[#1a120b]">
-<div class="w-full max-w-md flex flex-col gap-6">
-<!-- Headings -->
-<div class="flex flex-col gap-2">
-<p class="text-text-main dark:text-white tracking-tight text-[32px] font-bold leading-tight">Bienvenido a la manada</p>
-<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">
-                            Ingresa a tu cuenta o regístrate para ser parte de nuestra comunidad.
-                        </p>
-</div>
-<!-- Tabs -->
-<div class="w-full">
-<div class="flex border-b border-[#e6e0db] dark:border-gray-700 w-full">
-<button class="flex-1 flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-text-secondary dark:text-gray-500 pb-[13px] pt-4 hover:text-text-main transition-colors" onclick="alert('This demo focuses on the Register view.')">
-<p class="text-sm font-bold leading-normal tracking-[0.015em]">Iniciar Sesión</p>
-</button>
-<button class="flex-1 flex flex-col items-center justify-center border-b-[3px] border-b-primary text-text-main dark:text-white pb-[13px] pt-4">
-<p class="text-sm font-bold leading-normal tracking-[0.015em]">Registrarse</p>
-</button>
-</div>
-</div>
-<!-- Form Content -->
-<form class="flex flex-col gap-5 mt-2" onsubmit="event.preventDefault();">
-<!-- Role Selection -->
-<div class="flex flex-col gap-3">
-<label class="text-text-main dark:text-gray-200 text-sm font-bold leading-normal">¿Cuál es tu rol?</label>
-<div class="grid grid-cols-2 gap-4">
-<!-- Option 1: Adoptante -->
-<label class="cursor-pointer group relative">
-<input checked="" class="role-radio sr-only" name="role" type="radio" value="adopter"/>
-<div class="flex flex-col h-full items-center text-center p-4 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:border-primary/50 transition-all bg-white dark:bg-[#221910] dark:hover:bg-[#2a2015]">
-<div class="size-10 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-500 flex items-center justify-center mb-3">
-<span class="material-symbols-outlined text-[24px]">home</span>
-</div>
-<p class="font-bold text-sm text-text-main dark:text-white mb-1">Adoptante</p>
-<p class="text-xs text-text-secondary dark:text-gray-400">Busco un compañero</p>
-<!-- Check Icon -->
-<div class="check-icon opacity-0 absolute top-2 right-2 text-primary transition-opacity">
-<span class="material-symbols-outlined text-[20px]">check_circle</span>
-</div>
-</div>
-</label>
-<!-- Option 2: Rescatista -->
-<label class="cursor-pointer group relative">
-<input class="role-radio sr-only" name="role" type="radio" value="rescuer"/>
-<div class="flex flex-col h-full items-center text-center p-4 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:border-primary/50 transition-all bg-white dark:bg-[#221910] dark:hover:bg-[#2a2015]">
-<div class="size-10 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center mb-3">
-<span class="material-symbols-outlined text-[24px]">medical_services</span>
-</div>
-<p class="font-bold text-sm text-text-main dark:text-white mb-1">Rescatista</p>
-<p class="text-xs text-text-secondary dark:text-gray-400">Ayudo a encontrar hogar</p>
-<!-- Check Icon -->
-<div class="check-icon opacity-0 absolute top-2 right-2 text-primary transition-opacity">
-<span class="material-symbols-outlined text-[20px]">check_circle</span>
-</div>
-</div>
-</label>
-</div>
-</div>
-<!-- Disclaimer Panel for Rescuer (Visual Logic: Ideally toggled by JS, showing static for design) -->
-<div class="rounded-lg bg-blue-50 dark:bg-blue-900/10 p-4 border border-blue-100 dark:border-blue-900/30 flex gap-3 items-start">
-<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-lg mt-0.5">info</span>
-<div class="text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
-<span class="font-bold">Nota para rescatistas:</span> Tu cuenta requerirá aprobación de un administrador antes de poder publicar adopciones.
-                            </div>
-</div>
-<!-- Inputs -->
-<div class="flex flex-col gap-4">
-<label class="flex flex-col w-full">
-<p class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal pb-2">Correo Electrónico</p>
-<input class="form-input flex w-full resize-none overflow-hidden rounded-xl text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 border border-[#e6e0db] dark:border-gray-700 bg-white dark:bg-[#221910] focus:border-primary h-12 placeholder:text-text-secondary/70 p-4 text-sm font-normal leading-normal transition-all" placeholder="ejemplo@katze.com" type="email"/>
-</label>
-<label class="flex flex-col w-full">
-<p class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal pb-2">Contraseña</p>
-<div class="relative">
-<input class="form-input flex w-full resize-none overflow-hidden rounded-xl text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 border border-[#e6e0db] dark:border-gray-700 bg-white dark:bg-[#221910] focus:border-primary h-12 placeholder:text-text-secondary/70 p-4 text-sm font-normal leading-normal transition-all pr-12" placeholder="Crea una contraseña segura" type="password"/>
-<button class="absolute right-4 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-main transition-colors" type="button">
-<span class="material-symbols-outlined text-[20px]">visibility_off</span>
-</button>
-</div>
-</label>
-</div>
-<!-- Action Button -->
-<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary hover:bg-orange-500 text-[#181411] text-base font-bold leading-normal tracking-[0.015em] transition-colors mt-2 shadow-lg shadow-orange-500/20">
-                            Unirse a la Manada
+                </div>
+
+                <!-- Tabs -->
+                <div class="w-full">
+                    <div class="flex border-b border-[#e6e0db] dark:border-gray-700 w-full">
+                        <button id="tabLogin" onclick="switchTab('login')" class="flex-1 flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-text-secondary dark:text-gray-500 pb-[13px] pt-4 hover:text-text-main transition-colors">
+                            <p class="text-sm font-bold leading-normal tracking-[0.015em]">Iniciar Sesión</p>
                         </button>
-<!-- Divider -->
-<div class="relative flex py-2 items-center">
-<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
-<span class="flex-shrink-0 mx-4 text-gray-400 dark:text-gray-500 text-xs">O continúa con</span>
-<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
-</div>
-<!-- Social Buttons -->
-<div class="grid grid-cols-2 gap-3">
-<button class="flex items-center justify-center gap-2 h-11 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#2a2015] transition-colors bg-white dark:bg-[#221910]">
-<img alt="Google Logo" class="w-5 h-5" data-alt="Google G logo in color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg6M8ON89ml8Gs10V_iBIPZdjiP8jGan9FPnVMzPAuaPFf2YG76Y1zXNGjCQhMUZD-7qBduuaq7qcioN8CgXteI8VisY-z1pPiX2SNOeohY1oYZVvwKUCTV3Q6Gon9OTHKbdzjyHdp58OQnOzmg08mQFoDJkNOYb62zfK29Un4GCCQOqbBeK15aiV3fbPGIXLWLZ5I_nyuuyfL7QhIUg1ljItmUO1DBKwXWHIDAu2v4DjXI068Ot3ToCEEO7UsT5pTOD7eijUTFE8"/>
-<span class="text-sm font-semibold text-text-main dark:text-white">Google</span>
-</button>
-<button class="flex items-center justify-center gap-2 h-11 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#2a2015] transition-colors bg-white dark:bg-[#221910]">
-<img alt="Facebook Logo" class="w-5 h-5" data-alt="Facebook f logo in color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8qZQZdMM57-J7crdtVIb39wSevvToEUS7lHb9F7oLpvk_34woFKvgGIeanmOeI_AGtnb0bpf0tydGX2s6UC3OBtDsznxawd7d5BOeLj2WU9_vUmL8GLlN61xiohvz--b0KXHQDml0c_zfXbaGUWh3PFyS1gXiwJfqxbFARvoNFd-D-DAlXVsKDkfLXhDrjmWJ0_j9LZCJCvw1NYeA42gfdSJKd3Dse69fEsiYY1noH0twokvBqApSzoW8jSLx36AJ2JFY3j7dfHo"/>
-<span class="text-sm font-semibold text-text-main dark:text-white">Facebook</span>
-</button>
-</div>
-<!-- Footer Links -->
-<p class="text-center text-sm text-text-secondary mt-2">
-                            ¿Ya tienes una cuenta? <a class="font-bold text-primary hover:text-orange-600 transition-colors" href="#">Inicia sesión aquí</a>
-</p>
-</form>
-</div>
-<!-- Simple Footer Info -->
-<div class="mt-12 text-center">
-<p class="text-xs text-text-secondary/60 dark:text-gray-600">
-                        © 2024 KATZE Comunidad Felina. <br class="md:hidden"/> Todos los derechos reservados.
+                        <button id="tabRegister" onclick="switchTab('register')" class="flex-1 flex flex-col items-center justify-center border-b-[3px] border-b-primary text-text-main dark:text-white pb-[13px] pt-4">
+                            <p class="text-sm font-bold leading-normal tracking-[0.015em]">Registrarse</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="authForm" class="flex flex-col gap-5 mt-2">
+                    
+                    <!-- Role Selection (Hidden for Login) -->
+                    <div id="roleContainer" class="flex flex-col gap-3">
+                        <label class="text-text-main dark:text-gray-200 text-sm font-bold leading-normal">¿Cuál es tu rol?</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="cursor-pointer group relative">
+                                <input checked class="role-radio sr-only" name="role" type="radio" value="adopter"/>
+                                <div class="flex flex-col h-full items-center text-center p-4 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:border-primary/50 transition-all bg-white dark:bg-[#221910]">
+                                    <div class="size-10 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-500 flex items-center justify-center mb-3">
+                                        <span class="material-symbols-outlined text-[24px]">home</span>
+                                    </div>
+                                    <p class="font-bold text-sm text-text-main dark:text-white mb-1">Adoptante</p>
+                                    <p class="text-xs text-text-secondary dark:text-gray-400">Busco un compañero</p>
+                                    <div class="check-icon opacity-0 absolute top-2 right-2 text-primary transition-opacity">
+                                        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer group relative">
+                                <input class="role-radio sr-only" name="role" type="radio" value="rescuer"/>
+                                <div class="flex flex-col h-full items-center text-center p-4 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:border-primary/50 transition-all bg-white dark:bg-[#221910]">
+                                    <div class="size-10 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center mb-3">
+                                        <span class="material-symbols-outlined text-[24px]">medical_services</span>
+                                    </div>
+                                    <p class="font-bold text-sm text-text-main dark:text-white mb-1">Rescatista</p>
+                                    <p class="text-xs text-text-secondary dark:text-gray-400">Ayudo a encontrar hogar</p>
+                                    <div class="check-icon opacity-0 absolute top-2 right-2 text-primary transition-opacity">
+                                        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Inputs -->
+                    <div class="flex flex-col gap-4">
+                        <!-- Name Input (Needed for Register) -->
+                        <label id="nameField" class="flex flex-col w-full">
+                            <p class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal pb-2">Nombre Completo</p>
+                            <input id="nameInput" type="text" class="form-input flex w-full rounded-xl text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 border border-[#e6e0db] dark:border-gray-700 bg-white dark:bg-[#221910] h-12 px-4" placeholder="Ej. Juan Pérez">
+                        </label>
+
+                        <label class="flex flex-col w-full">
+                            <p class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal pb-2">Correo Electrónico</p>
+                            <input id="emailInput" type="email" required class="form-input flex w-full rounded-xl text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 border border-[#e6e0db] dark:border-gray-700 bg-white dark:bg-[#221910] h-12 px-4" placeholder="hola@ejemplo.com">
+                        </label>
+                        
+                        <label class="flex flex-col w-full">
+                            <p class="text-text-main dark:text-gray-200 text-sm font-medium leading-normal pb-2">Contraseña</p>
+                            <div class="relative">
+                                <input id="passwordInput" type="password" required class="form-input flex w-full rounded-xl text-text-main dark:text-white focus:ring-2 focus:ring-primary/20 border border-[#e6e0db] dark:border-gray-700 bg-white dark:bg-[#221910] h-12 px-4 pr-12">
+                                <button class="absolute right-4 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-main transition-colors" type="button" onclick="togglePassword()">
+                                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                </button>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Action Button -->
+                    <button id="submitBtn" type="submit" class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary hover:bg-orange-500 text-[#181411] text-base font-bold transition-colors mt-2">
+                        Registrarse
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="relative flex py-2 items-center">
+                        <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+                        <span class="flex-shrink-0 mx-4 text-gray-400 dark:text-gray-500 text-xs">O continúa con</span>
+                        <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+                    </div>
+
+                    <!-- Social Buttons (Visual only for now) -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" class="flex items-center justify-center gap-2 h-11 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#2a2015] transition-colors bg-white dark:bg-[#221910]">
+                            <img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/COxitqgJr1sJnIDe8-jiKhxDx1FrYbtRHKJ9z_hELisAlapwE9LUPh6fcXIfb5vwpbMl4xl9H9TRFPc5NOO8Sb3VSgIBrfRYvW6cUA" />
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Google</span>
+                        </button>
+                        <button type="button" class="flex items-center justify-center gap-2 h-11 rounded-xl border border-[#e6e0db] dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-[#2a2015] transition-colors bg-white dark:bg-[#221910]">
+                            <img alt="Facebook" class="w-5 h-5" src="https://static.xx.fbcdn.net/rsrc.php/yD/r/d4ZIVX-5C-b.ico" />
+                            <span class="text-sm font-semibold text-text-main dark:text-white">Facebook</span>
+                        </button>
+                    </div>
+
+                    <p id="toggleText" class="text-center text-sm text-text-secondary mt-2">
+                        ¿Ya tienes una cuenta? <a href="#" onclick="switchTab('login'); return false;" class="font-bold text-primary hover:text-orange-600 transition-colors">Inicia sesión aquí</a>
                     </p>
+                </form>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-xs text-text-secondary/60 dark:text-gray-600">
+                    © 2024 KATZE Comunidad Felina. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </main>
 </div>
-</div>
-</main>
-</div>
-</body></html>
+
+<script>
+    // Configuración: URL de tu backend en Render + prefijo /api
+    const API_URL = 'https://pr-backend-kn71.onrender.com/api'; 
+    
+    // Estado inicial (true = registro, false = login)
+    let isRegisterMode = true; 
+
+    // Referencias al DOM
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const roleContainer = document.getElementById('roleContainer');
+    const nameField = document.getElementById('nameField');
+    const submitBtn = document.getElementById('submitBtn');
+    const toggleText = document.getElementById('toggleText');
+    const authForm = document.getElementById('authForm');
+    const nameInput = document.getElementById('nameInput');
+
+    // Cambiar entre pestañas (Login / Registro)
+    function switchTab(mode) {
+        isRegisterMode = (mode === 'register');
+        
+        // Clases CSS para pestañas activas/inactivas
+        const activeClass = ['border-b-primary', 'text-text-main', 'dark:text-white'];
+        const inactiveClass = ['border-b-transparent', 'text-text-secondary', 'dark:text-gray-500'];
+
+        if(isRegisterMode) {
+            // Activar pestaña Registro
+            tabRegister.classList.add(...activeClass);
+            tabRegister.classList.remove(...inactiveClass);
+            tabLogin.classList.remove(...activeClass);
+            tabLogin.classList.add(...inactiveClass);
+
+            // Mostrar campos de registro
+            roleContainer.style.display = 'flex';
+            nameField.style.display = 'flex';
+            nameInput.required = true;
+            submitBtn.innerText = 'Unirse a la Manada';
+            toggleText.innerHTML = '¿Ya tienes una cuenta? <a href="#" onclick="switchTab(\'login\'); return false;" class="font-bold text-primary hover:text-orange-600">Inicia sesión aquí</a>';
+        } else {
+            // Activar pestaña Login
+            tabLogin.classList.add(...activeClass);
+            tabLogin.classList.remove(...inactiveClass);
+            tabRegister.classList.remove(...activeClass);
+            tabRegister.classList.add(...inactiveClass);
+
+            // Ocultar campos innecesarios
+            roleContainer.style.display = 'none';
+            nameField.style.display = 'none';
+            nameInput.required = false;
+            submitBtn.innerText = 'Iniciar Sesión';
+            toggleText.innerHTML = '¿No tienes cuenta? <a href="#" onclick="switchTab(\'register\'); return false;" class="font-bold text-primary hover:text-orange-600">Regístrate aquí</a>';
+        }
+    }
+
+    // Mostrar/Ocultar contraseña
+    function togglePassword() {
+        const passInput = document.getElementById('passwordInput');
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+    }
+
+    // Inicializar la página en modo Registro
+    switchTab('register');
+
+    // Manejo del envío del formulario (Aquí ocurre la magia)
+    authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = document.getElementById('emailInput').value;
+        const password = document.getElementById('passwordInput').value;
+        
+        // Cambiar texto del botón para feedback visual
+        const originalBtnText = submitBtn.innerText;
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Procesando... (Espera un momento)'; // Render puede ser lento al inicio
+
+        try {
+            if (isRegisterMode) {
+                // --- LÓGICA DE REGISTRO (CREAR CUENTA) ---
+                const name = nameInput.value;
+                const roleRadio = document.querySelector('input[name="role"]:checked').value;
+                
+                // Convertimos 'rescuer' -> 'rescatista' y 'adopter' -> 'adoptante' para tu backend
+                const backendRole = roleRadio === 'rescuer' ? 'rescatista' : 'adoptante';
+
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, role: backendRole })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.error || 'Error en el registro');
+
+                alert('¡Registro exitoso! Ahora inicia sesión con tu nueva cuenta.');
+                switchTab('login'); // Cambiamos a la pestaña de login automáticamente
+
+            } else {
+                // --- LÓGICA DE LOGIN (INICIAR SESIÓN) ---
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.error || 'Credenciales inválidas');
+
+                // Guardamos el token en el navegador
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify({
+                    name: data.name,
+                    roles: data.roles,
+                    verifiedRescuer: data.verifiedRescuer
+                }));
+
+                // Redirección inteligente
+                if (data.roles.includes('admin') || data.roles.includes('rescatista')) {
+                    window.location.href = 'Panel_Rescatista.html';
+                } else {
+                    window.location.href = 'PanelAdoptante.html';
+                }
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Ocurrió un error: ' + error.message);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = originalBtnText;
+        }
+    });
+</script>
+</body>
+</html>
